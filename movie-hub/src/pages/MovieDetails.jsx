@@ -22,7 +22,7 @@ const MovieDetails = () => {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`http://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&i=${id}&plot=full`)
+      const res = await fetch(`https://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&i=${id}&plot=full`)
       const data = await res.json()
       if (data.Response === 'True') {
         setMovie(data)
