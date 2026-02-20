@@ -14,7 +14,7 @@ const Home = () => {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`http://www.omdbapi.com/?s=${query}&apikey=${import.meta.env.VITE_OMDB_API_KEY}`)
+      const res = await fetch(`https://www.omdbapi.com/?s=${query}&apikey=${import.meta.env.VITE_OMDB_API_KEY}`)
       const data = await res.json()
       if (data.Response === 'True') {
         setMovies(data.Search)
