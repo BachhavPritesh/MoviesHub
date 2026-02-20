@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import MovieCard from '../components/MovieCard'
 
 const Home = () => {
-  const [movies, setMovies]       = useState([])
+  const [movies, setMovies] = useState([])
   const [searchTerm, setSearchTerm] = useState('batman')
-  const [loading, setLoading]     = useState(false)
-  const [error, setError]         = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [filterType, setFilterType] = useState('all')
   const [filterYear, setFilterYear] = useState('')
 
@@ -14,7 +14,7 @@ const Home = () => {
     setLoading(true)
     setError('')
     try {
-      const res  = await fetch(`http://www.omdbapi.com/?s=${query}&apikey=f0ad200d`)
+      const res = await fetch(`http://www.omdbapi.com/?s=${query}&apikey=${import.meta.env.VITE_OMDB_API_KEY}`)
       const data = await res.json()
       if (data.Response === 'True') {
         setMovies(data.Search)

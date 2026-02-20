@@ -2,12 +2,12 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 
 const MovieDetails = () => {
-  const { id }       = useParams()
-  const navigate     = useNavigate()
-  const [movie, setMovie]     = useState(null)
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const [movie, setMovie] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [error, setError]     = useState('')
-  const [added, setAdded]     = useState(false)
+  const [error, setError] = useState('')
+  const [added, setAdded] = useState(false)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -22,7 +22,7 @@ const MovieDetails = () => {
     setLoading(true)
     setError('')
     try {
-      const res  = await fetch(`http://www.omdbapi.com/?apikey=f0ad200d&i=${id}&plot=full`)
+      const res = await fetch(`http://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&i=${id}&plot=full`)
       const data = await res.json()
       if (data.Response === 'True') {
         setMovie(data)
@@ -104,7 +104,7 @@ const MovieDetails = () => {
               <span className="movie-rating">⭐ {movie.imdbRating} / 10</span>
             )}
             {movie.Runtime !== 'N/A' && <span>⏱ {movie.Runtime}</span>}
-            {movie.Rated  !== 'N/A' && <span>🔞 {movie.Rated}</span>}
+            {movie.Rated !== 'N/A' && <span>🔞 {movie.Rated}</span>}
           </div>
 
           {movie.Plot !== 'N/A' && (

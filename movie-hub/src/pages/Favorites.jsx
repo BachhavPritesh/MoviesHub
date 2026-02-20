@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import MovieCard from '../components/MovieCard'
 
 const Favorites = () => {
-  const [favIDs, setFavIDs]         = useState([])
-  const [movies, setMovies]         = useState([])
-  const [loading, setLoading]       = useState(false)
+  const [favIDs, setFavIDs] = useState([])
+  const [movies, setMovies] = useState([])
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -19,7 +19,7 @@ const Favorites = () => {
     try {
       const results = await Promise.all(
         ids.map((id) =>
-          fetch(`http://www.omdbapi.com/?apikey=f0ad200d&i=${id}`)
+          fetch(`http://www.omdbapi.com/?apikey=${import.meta.env.VITE_OMDB_API_KEY}&i=${id}`)
             .then((r) => r.json())
         )
       )
